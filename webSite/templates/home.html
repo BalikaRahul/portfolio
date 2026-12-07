@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Home | Rahul Balika Portfolio
+{% endblock %}
+
+{% block content %}
+  <!-- Hero Section -->
+  <section class="home">
+    <div class="home-content">
+      {% if profile %}
+        {% if profile.status_badge %}
+          <div class="status-badge">
+            <span class="pulse-dot"></span> {{ profile.status_badge }}
+          </div>
+        {% endif %}
+
+        <h3>{{ profile.greeting }}</h3>
+        <h1>{{ profile.full_name }}</h1>
+        <h2>{{ profile.role_prefix }} <span class="highlight">{{ profile.role_highlight }}</span></h2>
+
+        <p>{{ profile.bio_paragraph_1 }}</p>
+
+        {% if profile.bio_paragraph_2 %}
+          <p>{{ profile.bio_paragraph_2 }}</p>
+        {% endif %}
+      {% endif %}
+
+      <!-- Tech Stack Quick Badges -->
+      <div class="tech-stack-preview">
+        <span class="tech-stack-label">Core Stack:</span>
+        {% for badge in tech_badges %}
+          <span class="tech-tag">{{ badge.name }}</span>
+        {% endfor %}
+      </div>
+
+      <!-- Hero Action Buttons -->
+      <div class="buttons">
+        <a href="{% url 'projects' %}" class="btn btn-primary">
+          View Projects <span>→</span>
+        </a>
+        <a href="{% url 'contacts' %}" class="btn btn-secondary"> Contact Me </a>
+        <a href="{% url 'about' %}" class="btn btn-outline"> About Journey </a>
+      </div>
+
+      <!-- Social Links -->
+      {% if profile %}
+        <div class="social-links">
+          {% if profile.github_url %}
+            <a
+              href="{{ profile.github_url }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-btn"
+              aria-label="GitHub Profile"
+            >
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"
+                />
+              </svg>
+            </a>
+          {% endif %}
+          {% if profile.email %}
+            <a
+              href="mailto:{{ profile.email }}"
+              class="social-btn"
+              aria-label="Send Email"
+            >
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"
+                />
+              </svg>
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Profile / Avatar Graphic -->
+    <div class="home-image">
+      <div class="image-glow-wrapper">
+        {% if profile and profile.avatar_image %}
+          <img
+            src="{{ profile.avatar_image.url }}"
+            alt="{{ profile.full_name }} Profile Avatar"
+          />
+        {% else %}
+          <img
+            src="{% static 'images/avatar.svg' %}"
+            alt="Rahul Balika Profile Avatar"
+          />
+        {% endif %}
+        {% if profile and profile.floating_badge %}
+          <div class="floating-badge">{{ profile.floating_badge }}</div>
+        {% else %}
+          <div class="floating-badge">⚡ Python &amp; Django</div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Highlights & Stats Strip -->
+  <section class="home-stats-strip">
+    <div class="stats-grid">
+      {% for stat in stats %}
+        <div class="stat-card">
+          <div class="stat-number">{{ stat.display_value }}</div>
+          <div class="stat-label">{{ stat.label }}</div>
+        </div>
+      {% empty %}
+        <p>No stats added yet.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- What I Do / Core Specialties -->
+  <section class="specialties-section">
+    <div class="section-header">
+      <div class="section-subtitle">What I Do</div>
+      <h2 class="section-title">Technical Expertise & Focus Areas</h2>
+    </div>
+
+    <div class="specialties-grid">
+      {% for item in specialties %}
+        <div class="specialty-card">
+          <div class="specialty-icon">{{ item.icon|default:"💻" }}</div>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.desc }}</p>
+        </div>
+      {% empty %}
+        <p>No specialties added yet.</p>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

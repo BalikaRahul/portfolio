@@ -1,35 +1,11 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Contact Me | Rahul Balika</title>
-    <meta
-      name="description"
-      content="Get in touch with Rahul Balika for full-time opportunities, developer internships, or project collaborations."
-    />
-    <link rel="stylesheet" href="/static/style.css" />
-  </head>
+{% extends 'base.html' %}
+{% load static %}
 
-  <body>
-    <!-- Header Navigation -->
-    <header>
-      <nav>
-        <a href="home.html" class="logo">
-          Rahul<span>.dev</span>
-          <span class="logo-badge">Portfolio</span>
-        </a>
+{% block title %}
+Contact | Rahul Balika Portfolio
+{% endblock %}
 
-        <ul>
-          <li><a href="home.html">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="skills.html" class="active">Skills</a></li>
-          <li><a href="projects.html">Projects</a></li>
-          <li><a href="contacts.html">Contact</a></li>
-        </ul>
-      </nav>
-    </header>
-
+{% block content %}
     <!-- Main Contact Page -->
     <main class="inner-page">
       <div class="page-header">
@@ -40,6 +16,17 @@
         </p>
         <div class="header-accent-line"></div>
       </div>
+
+      <!-- Success / Error Messages -->
+      {% if messages %}
+      <div class="messages-container" style="max-width: 800px; margin: 0 auto 24px auto;">
+        {% for message in messages %}
+          <div class="form-status {{ message.tags }}" style="display: block; margin-bottom: 10px;">
+            {{ message }}
+          </div>
+        {% endfor %}
+      </div>
+      {% endif %}
 
       <div class="contact-container">
         <!-- Left: Direct Contact Information -->
@@ -57,9 +44,7 @@
               <div class="contact-icon-box">📧</div>
               <div class="contact-details">
                 <h4>Email</h4>
-                <a href="mailto:rahulbalika88@gmail.com"
-                  >rahulbalika88@gmail.com</a
-                >
+                <a href="mailto:rahulbalika88@gmail.com">rahulbalika88@gmail.com</a>
                 <div>
                   <button
                     type="button"
@@ -127,86 +112,44 @@
             possible.
           </p>
 
-          <form
-            action="/contacts.html"
-            method="post"
-            id="contactForm"
-            novalidate
-          >
+          <form action="{% url 'contacts' %}" method="post" id="contactForm">
+            {% csrf_token %}
+
             <div class="form-group">
-              <label for="your_name">Your Name <span>*</span></label>
-              <input
-                type="text"
-                id="your_name"
-                name="your_name"
-                placeholder="e.g. Alex Morgan"
-                required
-              />
+              <label for="id_your_name">Your Name <span>*</span></label>
+              {{ form.your_name }}
+              {% if form.your_name.errors %}
+                <div class="form-error">{{ form.your_name.errors }}</div>
+              {% endif %}
             </div>
 
             <div class="form-group">
-              <label for="email">Your Email Address <span>*</span></label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                placeholder="e.g. alex@company.com"
-                required
-              />
+              <label for="id_email">Your Email Address <span>*</span></label>
+              {{ form.email }}
+              {% if form.email.errors %}
+                <div class="form-error">{{ form.email.errors }}</div>
+              {% endif %}
             </div>
 
             <div class="form-group">
-              <label for="subject">Subject</label>
-              <input
-                type="text"
-                id="subject"
-                name="subject"
-                placeholder="e.g. Full Stack Developer Opportunity"
-              />
+              <label for="id_company">Company Name</label>
+              {{ form.company }}
+              {% if form.company.errors %}
+                <div class="form-error">{{ form.company.errors }}</div>
+              {% endif %}
             </div>
 
             <div class="form-group">
-              <label for="message">Message <span>*</span></label>
-              <textarea
-                id="message"
-                name="message"
-                placeholder="Hi Rahul, I came across your portfolio and would like to discuss..."
-                required
-              ></textarea>
+              <label for="id_offer">Offer / Message <span>*</span></label>
+              {{ form.offer }}
+              {% if form.offer.errors %}
+                <div class="form-error">{{ form.offer.errors }}</div>
+              {% endif %}
             </div>
 
             <button type="submit">Send Message ✉️</button>
-
-            <!-- Dynamic Feedback Alert Container -->
-            <div id="formStatus" class="form-status" role="alert"></div>
           </form>
         </div>
       </div>
     </main>
-
-    <!-- Footer -->
-    <footer>
-      <div class="footer-content">
-        <div class="footer-brand">
-          <h3>Rahul Balika</h3>
-          <p>Full Stack Python Developer & CSE Engineer</p>
-        </div>
-
-        <ul class="footer-nav">
-          <li><a href="home.html">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="skills.html">Skills</a></li>
-          <li><a href="projects.html">Projects</a></li>
-          <li><a href="contacts.html">Contact</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-bottom">
-        <p>© 2026 Rahul Balika | All Rights Reserved</p>
-        <p>Saveetha School of Engineering (SIMATS) • CSE '26</p>
-      </div>
-    </footer>
-
-    <!-- <script src="/static/script.js"></script> -->
-  </body>
-</html>
+{% endblock %}

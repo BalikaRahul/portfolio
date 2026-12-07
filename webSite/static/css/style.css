@@ -1406,15 +1406,35 @@ form button[type="submit"]:hover {
 }
 
 .form-status.success {
+  display: block;
   background: var(--accent-emerald-soft);
   border: 1px solid var(--border-emerald);
   color: var(--accent-emerald);
 }
 
 .form-status.error {
+  display: block;
   background: var(--accent-rose-soft);
   border: 1px solid var(--border-rose);
   color: var(--accent-rose);
+}
+
+/* Form field validation errors */
+.form-error {
+  font-size: 13px;
+  color: var(--accent-rose);
+  margin-top: 4px;
+}
+
+.form-error ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Messages container */
+.messages-container .form-status {
+  font-weight: 500;
 }
 
 .status-action-btn {

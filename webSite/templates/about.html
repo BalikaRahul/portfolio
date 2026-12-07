@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+About | Rahul Balika Portfolio
+{% endblock %}
+
+{% block content %}
+    <!-- Main About Page -->
+    <main class="inner-page">
+      <div class="page-header">
+        <h1>About Me</h1>
+        {% if shortdesc %}
+          <p>{{ shortdesc.desc }}</p>
+        {% endif %}
+        <div class="header-accent-line"></div>
+      </div>
+
+      <!-- About Main Grid -->
+      <div class="about-grid">
+        <!-- Left: Bio & Journey -->
+        <div class="about-bio-card">
+          <div class="card-title-wrap">
+            <span class="card-icon">👨‍💻</span>
+            <h2>My Background & Philosophy</h2>
+          </div>
+
+          {% for item in longdesc %}
+            <p>{{ item.desc }}</p>
+          {% empty %}
+            <p>No bio information added yet.</p>
+          {% endfor %}
+
+          <!-- Core Values -->
+          <div class="values-grid">
+            {% for val in core_values %}
+              <div class="value-item">
+                <span class="value-check">✓</span>
+                <div>
+                  <h5>{{ val.title }}</h5>
+                  <p>{{ val.desc }}</p>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Right: Education & Quick Info -->
+        <div class="about-education-card">
+          <div class="card-title-wrap">
+            <span class="card-icon">🎓</span>
+            <h2>Education</h2>
+          </div>
+
+          {% for edu in education %}
+            <div class="education-item" {% if not forloop.first %}style="margin-top: 20px;"{% endif %}>
+              <span class="edu-year">
+                {% if edu.start_year %}{{ edu.start_year }} — {% endif %}{{ edu.year_of_pass }}
+              </span>
+              <h3>{{ edu.course_name|default:edu.standard }}</h3>
+              <p class="institution">{{ edu.institute }}</p>
+              <div class="cgpa-badge">⭐ CGPA: {{ edu.cgpa }} / 10.0</div>
+            </div>
+          {% empty %}
+            <p>No education records added yet.</p>
+          {% endfor %}
+
+          <div style="margin-top: 28px">
+            <div
+              class="card-title-wrap"
+              style="padding-bottom: 10px; margin-bottom: 14px"
+            >
+              <span class="card-icon">⚡</span>
+              <h2 style="font-size: 18px">Quick Highlights</h2>
+            </div>
+
+            <ul
+              style="
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                color: var(--text-muted);
+                font-size: 14.5px;
+              "
+            >
+              {% for item in quick_highlights %}
+                <li>
+                  <strong>{% if item.icon %}{{ item.icon }} {% endif %}{{ item.label }}</strong>
+                  {% if item.url %}
+                    <a
+                      href="{{ item.url }}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >{{ item.value }}</a>
+                  {% else %}
+                    {{ item.value }}
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+
+            <div class="buttons" style="margin-top: 24px">
+              <a
+                href="{% url 'projects' %}"
+                class="btn btn-primary"
+                style="padding: 10px 18px; font-size: 14px"
+              >
+                Explore Projects →
+              </a>
+              <a
+                href="{% url 'contacts' %}"
+                class="btn btn-secondary"
+                style="padding: 10px 18px; font-size: 14px"
+              >
+                Get in Touch
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Professional Certifications Showcase -->
+      <section class="certifications-section">
+        <div class="section-header" style="margin-bottom: 24px">
+          <div class="section-subtitle">Credentials</div>
+          <h2 class="section-title" style="font-size: 28px">
+            Professional Certifications
+          </h2>
+        </div>
+
+        <div class="cert-grid">
+          {% for cert in certifications %}
+            <div class="cert-card">
+              <div class="cert-badge-icon">
+                {% if cert.images %}
+                  <img src="{{ cert.images.url }}" alt="{{ cert.certificate_name }}" style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-sm);">
+                {% else %}
+                  {{ cert.icon|default:"📜" }}
+                {% endif %}
+              </div>
+              <div class="cert-info">
+                <h4>{{ cert.certificate_name }}</h4>
+                <div class="cert-issuer">{{ cert.provider }}</div>
+                <p class="cert-desc">{{ cert.desc }}</p>
+                {% if cert.link %}
+                  <a href="{{ cert.link }}" target="_blank" rel="noopener noreferrer" style="font-size: 13px; display: inline-block; margin-top: 6px;">View Credential ↗</a>
+                {% endif %}
+              </div>
+            </div>
+          {% empty %}
+            <p>No certifications added yet.</p>
+          {% endfor %}
+        </div>
+      </section>
+    </main>
+
+{% endblock %}

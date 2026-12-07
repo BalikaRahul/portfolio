@@ -51,21 +51,17 @@ function initNavigation() {
   }
 
   // Active link detection based on current URL path
-  const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+  const currentPath = window.location.pathname.replace(/\/+$/, '') || '';
   const navLinks = nav.querySelectorAll('ul li a');
 
   navLinks.forEach(link => {
     const linkHref = link.getAttribute('href');
     if (!linkHref) return;
 
-    const targetFile = linkHref.split('/').pop();
+    // Resolve the href to a full URL and extract pathname
+    const linkPath = new URL(linkHref, window.location.origin).pathname.replace(/\/+$/, '') || '';
 
-    if (
-      currentPath === targetFile ||
-      (currentPath === '' && (targetFile === 'Home.html' || targetFile === 'index.html')) ||
-      ((currentPath === 'index.html' || currentPath === 'Home.html') &&
-        (targetFile === 'Home.html' || targetFile === 'index.html'))
-    ) {
+    if (currentPath === linkPath) {
       link.classList.add('active');
     } else {
       link.classList.remove('active');
@@ -112,62 +108,20 @@ function initProjectFilters() {
 
 
 function initContactForm() {
+  // The contact form is now handled by Django server-side.
+  // This function only handles client-side UX enhancements.
   const contactForm = document.getElementById('contactForm');
   if (!contactForm) return;
 
-  const statusBox = document.getElementById('formStatus');
+  const submitBtn = contactForm.querySelector('button[type="submit"]');
 
-  contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-
-    const name = document.getElementById('name')?.value.trim();
-    const email = document.getElementById('email')?.value.trim();
-    const subject = document.getElementById('subject')?.value.trim() || 'Portfolio Inquiry';
-    const message = document.getElementById('message')?.value.trim();
-
-    if (!name || !email || !message) {
-      showFormStatus('Please fill in all required fields.', 'error');
-      return;
-    }
-
-    // Basic email validation regex
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      showFormStatus('Please enter a valid email address.', 'error');
-      return;
-    }
-
-    const submitBtn = contactForm.querySelector('button[type="submit"]');
+  contactForm.addEventListener('submit', () => {
+    // Show loading state while Django processes the form
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Sending...';
+      submitBtn.innerHTML = 'Sending... ⏳';
     }
-
-    // Simulate sending with pleasant feedback and provide mailto link fallback
-    setTimeout(() => {
-      contactForm.reset();
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Send Message';
-      }
-
-      const mailtoUrl = `mailto:rahulbalika88@gmail.com?subject=${encodeURIComponent(
-        `[Portfolio] ${subject} from ${name}`
-      )}&body=${encodeURIComponent(`Hi Rahul,\n\n${message}\n\nFrom: ${name} (${email})`)}`;
-
-      showFormStatus(
-        `Thank you, <strong>${name}</strong>! Your message preview is ready. <a href="${mailtoUrl}" class="status-action-btn">Click here to launch email client</a> or send to rahulbalika88@gmail.com directly.`,
-        'success'
-      );
-    }, 600);
   });
-
-  function showFormStatus(msg, type) {
-    if (!statusBox) return;
-    statusBox.innerHTML = msg;
-    statusBox.className = `form-status ${type}`;
-    statusBox.style.display = 'block';
-  }
 }
 
 

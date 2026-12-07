@@ -1,0 +1,19 @@
+
+{% load static %}
+
+<header>
+    <nav>
+        <a href="{% url 'home' %}" class="logo">
+            Rahul<span>.dev</span>
+            <span class="logo-badge">Portfolio</span>
+        </a>
+
+        <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'about' %}">About</a></li>
+            <li><a href="{% url 'skills' %}">Skills</a></li>
+            <li><a href="{% url 'projects' %}">Projects</a></li>
+            <li><a href="{% url 'contacts' %}">Contact</a></li>
+        </ul>
+    </nav>
+</header>

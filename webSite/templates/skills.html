@@ -1,33 +1,11 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Technical Skills | Rahul Balika</title>
-    <meta
-      name="description"
-      content="Technical skill competencies of Rahul Balika: Python, Django, React, MySQL, JavaScript, Machine Learning, and Development Tools."
-    />
-    <link rel="stylesheet" href="/static/style.css" />
-  </head>
-  <body>
-    <!-- Navigation Header -->
-    <header>
-      <nav>
-        <a href="home.html" class="logo">
-          Rahul<span>.dev</span>
-          <span class="logo-badge">Portfolio</span>
-        </a>
+{% extends 'base.html' %}
+{% load static %}
 
-        <ul>
-          <li><a href="home.html">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="skills.html" class="active">Skills</a></li>
-          <li><a href="projects.html">Projects</a></li>
-          <li><a href="contacts.html">Contact</a></li>
-        </ul>
-      </nav>
-    </header>
+{% block title %}
+Home | Rahul Balika Portfolio
+{% endblock %}
+
+{% block content %}
 
     <!-- Main Content -->
     <main class="inner-page">
@@ -402,29 +380,8 @@
       </div>
     </main>
 
-    <!-- Footer -->
-    <footer>
-      <div class="footer-content">
-        <div class="footer-brand">
-          <h3>Rahul Balika</h3>
-          <p>Full Stack Python Developer & CSE Engineer</p>
-        </div>
-
-        <ul class="footer-nav">
-          <li><a href="home.html">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="skills.html">Skills</a></li>
-          <li><a href="projects.html">Projects</a></li>
-          <li><a href="contacts.html">Contact</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-bottom">
-        <p>© 2026 Rahul Balika | All Rights Reserved</p>
-        <p>Saveetha School of Engineering (SIMATS) • CSE '26</p>
-      </div>
-    </footer>
 
     <script src="/static/script.js"></script>
   </body>
 </html>
+{% endblock %}

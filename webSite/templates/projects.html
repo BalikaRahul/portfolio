@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Projects | Rahul Balika Portfolio
+{% endblock %}
+
+{% block content %}
+
+    <!-- Main Projects Page -->
+    <main class="inner-page">
+      <div class="page-header">
+        <h1>Featured Projects</h1>
+        <p>
+          A selection of real-world software applications, machine learning
+          research models, and IoT automation systems I have engineered.
+        </p>
+        <div class="header-accent-line"></div>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">
+          All Projects
+        </button>
+
+        {% for cat in category %}
+        <button class="filter-btn" data-filter="{{ cat.category|slugify }}">
+          {{ cat.category }}
+        </button>
+        {% endfor %}
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="projects-grid">
+
+        {% for project in projects %}
+
+        <article class="project-card"
+                 data-category="{{ project.category_name.category|slugify }}">
+
+          <div>
+
+            <!-- Category -->
+            <span class="project-category-tag">
+              {{ project.category_name.category }}
+            </span>
+
+            <!-- Project Name -->
+            <h3>{{ project.projectName }}</h3>
+
+            <!-- Summary -->
+            <p class="project-summary">
+              {{ project.summary }}
+            </p>
+
+            <!-- Description -->
+            <ul class="project-bullets">
+              <li>{{ project.desc }}</li>
+            </ul>
+
+            <!-- Technology Stack -->
+            <div class="project-tags">
+              {% for tech in project.tech_list %}
+                <span>{{ tech }}</span>
+              {% endfor %}
+            </div>
+
+          </div>
+
+          <!-- Links -->
+          <div class="project-links">
+
+            <a href="{{ project.link }}"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="link-primary">
+              View on GitHub ↗
+            </a>
+
+            <a href="{% url 'contacts' %}"
+               class="link-secondary">
+              Inquire
+            </a>
+
+          </div>
+
+        </article>
+
+        {% empty %}
+
+          <p>No projects found.</p>
+
+        {% endfor %}
+
+      </div>
+
+
+      <!-- Bottom GitHub CTA -->
+      <div
+        style="
+          margin-top: 55px;
+          text-align: center;
+          background: var(--bg-card);
+          padding: 36px;
+          border-radius: var(--radius-md);
+          border: 1px solid var(--border-color);
+        "
+      >
+        <h3 style="font-size: 22px; margin-bottom: 10px">
+          More Repositories on GitHub
+        </h3>
+        <p
+          style="
+            color: var(--text-muted);
+            margin-bottom: 22px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+          "
+        >
+          Explore source code, algorithmic problem solving, and ongoing
+          experiments on my official GitHub profile.
+        </p>
+        <a
+          href="https://github.com/BalikaRahul"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+        >
+          Visit github.com/BalikaRahul ↗
+        </a>
+      </div>
+    </main>
+
+    <!-- Footer -->
+ 
+{% endblock %}
